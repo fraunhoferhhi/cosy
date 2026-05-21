@@ -1,0 +1,533 @@
+<html>
+
+<head>
+    <title>COSY</title>
+    <link rel="icon" href="./images/fav.png">
+    <link rel="stylesheet" href="./css/bulma.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="./js/fontawesome.all.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="sticky-mini-header" style="background: #EEE;" id="stickyHeader">
+    <div class="sticky-inner">
+        <div class="sticky-logo" >COSY</div>
+
+        <div class="sticky-links">
+            <a href="" target="_blank"
+               class="external-link button is-normal is-rounded is-dark is-disabled">
+                <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Paper</span>
+            </a>
+
+            <a href="" target="_blank"
+               class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                    <i class="fab fa-github"></i>
+                </span>
+                <span>Code</span>
+            </a>
+
+            <span class="link-block">
+                <a href="" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="fab fa-github"></i>
+                    </span>
+                    <span>Dataset</span>
+                </a>
+            </span>
+
+        </div>
+    </div>
+</div>
+
+<div style="background: #EEE;">
+    <div class="n-title" id="mainTitle">
+        <h1>COSY: Compositional 3DGS Synthesis for Disentangled Human Head Editing</h1>
+    </div>
+
+    <div class="n-byline">
+        <div class="byline">
+            <ul class="authors">
+                <li><a href="https://Florian-Barthel.github.io" target="_blank">Florian Barthel</a><sup>1, 2</sup>
+                </li>
+
+                <li><a href="https://research.nvidia.com/person/shalini-de-mello" target="_blank">Shalini De Mello</a><sup>3</sup>
+                </li>
+
+                <li><a href="https://luminohope.org/" target="_blank">Koki Nagano</a><sup>3</sup>
+                </li>
+
+                <li>
+                    <a href="https://www.hhi.fraunhofer.de/en/departments/vit/research-groups/computer-vision-graphics/team/morgenstern.html"
+                       target="_blank">Wieland Morgenstern</a><sup>1</sup>
+                </li>
+
+                <li><a href="https://iphome.hhi.de/hilsmann/index.htm" target="_blank">Anna Hilsmann</a><sup>1</sup>
+                </li>
+                <li><a href="https://www.informatik.hu-berlin.de/de/forschung/gebiete/viscom/eisert"
+                       target="_blank">Peter Eisert</a><sup>1, 2</sup>
+                </li>
+            </ul>
+            <ul class="authors affiliations" >
+                <li>
+                    <sup>1</sup>
+                    Heinrich-Hertz Institute
+                </li>
+                <li>
+                    <sup>2</sup>
+                    Humboldt University Berlin
+                </li>
+                <li>
+                    <sup>3</sup>
+                    NVIDIA Research
+                </li>
+            </ul>
+            <div class="publication-links">
+                <ul class="authors affiliations">
+                    <li>
+                        <span class="link-block">
+                            <a href="" target="_blank"
+                               class="external-link button is-normal is-rounded is-dark is-disabled">
+                                <span class="icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </span>
+                                <span>Paper</span>
+                            </a>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="link-block">
+                            <a href="" target="_blank"
+                               class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon">
+                                    <i class="fab fa-github"></i>
+                                </span>
+                                <span>Code</span>
+                            </a>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="link-block">
+                            <a href="" target="_blank"
+                               class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon">
+                                    <i class="fab fa-github"></i>
+                                </span>
+                                <span>Dataset</span>
+                            </a>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--CONTENT-->
+
+<div class="n-article">
+
+
+
+    <div class="white-box">
+        <h2>Summary</h2>
+        <p>
+            Real-time 3D avatar <b>editing</b> like a video game character creator.
+            <ul style="list-style-type:disc; padding-left: 1em;">
+        <li><i>Disentangled Latent Editing:</i> one <b>separate latent space</b> for hair, face, torso, and glasses </li>
+        <li><i>Color Control:</i> We can precisely <b>change the color</b> of the hair, the skin, and the torso</li>
+        <li><i>Shape and Light:</i> We can control the <b>shape and light</b> without using any prior annotation </li>
+            </ul>
+        </p>
+        <img src="images/teaser_2.jpg" style="width: 100%; border-radius:0; margin-left: auto; margin-right: auto;"/>
+
+    </div>
+
+    <div class="white-box">
+        <h2>Motivation</h2>
+        <p>
+            Recent 3D Gaussian Splatting (3DGS) GANs for human heads synthesize and render photorealistic 3D models in real-time and offer a vast variety in identity
+            and appearance. However, controlling specific semantic attributes such as hair color or glasses remains challenging, as edits in the entangled latent space
+            often induce <b>unintended changes</b> in identity or appearance. Although there are several methods that aim to disentangle the latent space post-training by
+            estimating directions that only modify certain features, these methods cannot guarantee complete disentanglement and often require pre-trained classifiers.
+        </p>
+        <img src="images/glasses_diff.png" class="centerd-img"/>
+<!--    <div class="slider-row">-->
+
+<!--        <div class="frame-slider"-->
+<!--             data-base="images/slider/glasses_styleflow/"-->
+<!--             data-count="80"-->
+<!--             data-ext="jpg">-->
+<!--            <h4 style="text-align:center;">GAN Editing with StyleFlow (2D Model)</h4>-->
+
+<!--            <div class="frame-image-wrap">-->
+<!--                <img class="frame-slider-image" />-->
+<!--            </div>-->
+
+<!--            <div class="frame-controls">-->
+<!--                <input class="frame-slider-input" type="range">-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="frame-slider"-->
+<!--             data-base="images/slider/glasses_ours/"-->
+<!--             data-count="2"-->
+<!--             data-ext="jpg">-->
+<!--            <h4 style="text-align:center;">Ours (3D Model)</h4>-->
+
+<!--            <div class="frame-image-wrap">-->
+<!--                <img class="frame-slider-image" />-->
+<!--            </div>-->
+
+<!--            <div class="frame-controls">-->
+<!--                <input class="frame-slider-input" type="range">-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--    </div>-->
+    </div>
+
+
+
+    <div class="white-box">
+        <h2>Method</h2>
+        <p>
+            We propose a new generator architecture that synthesizes components, such as hair, skin, glasses, and torso, completely independently.
+            This allows for changing the latent vector for one region while keeping the remaining parts fixed. Further, we achieve this separation using only sparse
+            information such as the hair or skin color, eliminating the requirement of segmentation masks or geometric priors, often seen in prior work.
+
+            To ensure matching shape and lighting conditions during editing, we allow minimal shared information via context tokens between the independent generators.
+            These tokens even allow us to control the shape and light, without any prior annotation.
+        </p>
+<!--        <img src="images/arch.svg" class="centerd-img"/>-->
+        <div class="svg-wrap">
+            <img src="images/arch.svg" class="centerd-img svg-img" />
+        </div>
+    </div>
+
+    <div class="white-box">
+        <h2>Results</h2>
+
+        <video controls class="centerd-img slower" autoplay muted loop >
+            <source src="videos/best_h264.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <table class="results-table">
+            <thead>
+            <tr>
+                <th>Method</th>
+                <th>FID</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>GSGAN</td>
+                <td>7.68</td>
+            </tr>
+            <tr>
+                <td>GGHead</td>
+                <td>7.78</td>
+            </tr>
+            <tr>
+                <td>CGS-GAN</td>
+                <td>4.53</td>
+            </tr>
+            <tr>
+                <td>Ours</td>
+                <td><strong>4.42</strong></td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="white-box">
+        <h2>Light & Shape Context</h2>
+        <p>
+        The generator implicitly learns light and shape attributes <b>without any annotation</b>.
+        </p>
+
+        <h3>Light</h3>
+        <video controls class="centerd-img veryslow" autoplay muted loop>
+            <source src="videos/light.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <p>
+
+        </p>
+        <h3>Shape</h3>
+        <video controls class="centerd-img veryslow" autoplay muted loop>
+            <source src="videos/shape.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+
+    <div class="white-box">
+        <h2>Recolor</h2>
+        <p>
+            We are able to directly modulate the output colors of each component. This even allows us
+            to apply out-of-distribution colors, which usually break the synthesis using latent space editing methods.
+        </p>
+
+        <div class="color-widget">
+            <!-- Left: color panels -->
+            <div class="color-panel-list">
+                <button class="color-btn active" data-color="blond"  style="background:#f4d03f;"></button>
+                <button class="color-btn" data-color="black"  style="background:#111111;"></button>
+                <button class="color-btn" data-color="brown"  style="background:#6f4e37;"></button>
+                <button class="color-btn" data-color="red"    style="background:#c0392b;"></button>
+                <button class="color-btn" data-color="blue"   style="background:#3498db;"></button>
+                <button class="color-btn" data-color="orange" style="background:#f39c12;"></button>
+                <button class="color-btn" data-color="green"  style="background:#27ae60;"></button>
+                <button class="color-btn" data-color="pink"   style="background:#e808ff;"></button>
+            </div>
+
+            <!-- Right: image -->
+            <div class="color-image-wrap">
+                <img id="hairColorImage" src="images/colors/blond.png" alt="Hair color preview">
+            </div>
+        </div>
+<!--        <img src="images/colors.jpg" class="centerd-img"/>-->
+    </div>
+
+    <div class="white-box">
+        <h2>Editor</h2>
+        <p>
+        Create your own 3D avatar in <a href="https://github.com/Florian-Barthel/ganviz">ganviz</a>.
+        </p>
+
+        <video controls class="centerd-img" autoplay muted loop id="video_crop">
+            <source src="videos/single.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="white-box">
+        <h2>Latent Space</h2>
+        <p>
+        We can apply GAN Space on each of the sub-latent spaces to achieve precise editing control.
+        </p>
+
+        <img src="images/pca.jpg" class="centerd-img"/>
+    </div>
+
+
+
+<!--    <div class="white-box">-->
+<!--        <h2>Summary </h2>-->
+
+<!--        </p>-->
+<!--    </div>-->
+
+    <!--    <h2 id="acknowledgments"> Acknowledgments </h2>-->
+<!--    <p>-->
+<!--        This research has partly been funded by the German Research Foundation (3DIL, grant no. 502864329), the-->
+<!--        European Union's Horizon Europe research and innovation programme (Luminous, grant no. 101135724), and the-->
+<!--        German Ministry of Education and Research (MoDL, grant no. 01IS20044).-->
+<!--    </p>-->
+
+<!--    <div class="white-box">-->
+<!--        <h2 id="citation"> Citation </h2>-->
+<!--        <pre style="border-radius: 10px;"><code>-->
+<!--        </code></pre>-->
+<!--        <p>-->
+<!--        Check out our other works <a href="https://Florian-Barthel.github.io" target="_blank">here</a>.-->
+<!--        </p>-->
+<!--    </div>-->
+
+<!--    <div class="white-box">-->
+<!--        <h2>References</h2>-->
+<!--        <ul style="list-style-type:disc;">-->
+<!--            <li>Gaussian web viewer: <a href="https://github.com/quadjr/aframe-gaussian-splatting/tree/main">github.com/quadjr/aframe-gaussian-splatting</a></li>-->
+<!--            <li>Website Template taken from: <a href="https://nerfies.github.io">nerfies.github.io</a> and <a-->
+<!--            href="https://nvlabs.github.io/eg3d/">nvlabs.github.io/eg3d</a>.</li>-->
+<!--            <li>-->
+<!--                <a href="https://github.com/aras-p/UnityGaussianSplatting">Unity Gaussian Splatting Plugin</a>-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <a href="https://tobias-kirschstein.github.io/gghead/">GGHead</a>-->
+<!--            </li>-->
+<!--            <li>-->
+<!--                <a href="https://hse1032.github.io/gsgan">GSGAN</a>-->
+<!--            </li>-->
+<!--        </ul>-->
+<!--    </div>-->
+
+    <div class="white-box">
+<!--        <h2>Affiliations</h2>-->
+
+        <p class="affiliation-text">
+            This work has been a collaboration between the
+            Fraunhofer Heinrich-Hertz Institute, Humboldt University Berlin,
+            and NVIDIA.
+        </p>
+
+        <div class="logo-row">
+            <img src="images/logos/hhi.png" alt="Heinrich-Hertz Institute">
+            <img src="images/logos/og_logo.png" alt="Humboldt University Berlin">
+            <img src="images/logos/nvidia.svg" alt="NVIDIA Research">
+        </div>
+    </div>
+</div>
+</body>
+
+
+
+<script>
+  function setVideoPlaybackRate(className, rate) {
+      const videos = document.getElementsByClassName(className);
+
+      for (let i = 0; i < videos.length; i++) {
+          videos[i].playbackRate = rate;
+          videos[i].addEventListener("loadedmetadata", () => {
+              videos[i].playbackRate = rate;
+          });
+      }
+  }
+
+  setVideoPlaybackRate("slower", 0.5);
+  setVideoPlaybackRate("veryslow", 0.3);
+</script>
+
+<script>
+    if (window.matchMedia('(min-width: 1100px)').matches) {
+        document.getElementById("table-row").innerHTML += `
+        <td id="scene-3" style="padding: 0">
+            <a-scene focal-changer className="aframebox" device-orientation-permission-ui="enabled: false"
+                     style="height: 500px; width: 500px;" renderer="antialias: true" embedded>
+                <a-entity
+                    gaussian_splatting="src: https://huggingface.co/anonym892312603527/neurips25/resolve/main/model_7.splat;"
+                    rotation="180 -30 0" position="0 0 -1.4"></a-entity>
+                <a-entity camera look-controls="enabled: false"
+                          orbit-controls="target: 0 0 -1.4; minDistance: 0.5; maxDistance: 5; initialPosition: 0 0 0; rotateSpeed: 0.1"></a-entity>
+            </a-scene>
+        </td>`
+    }
+</script>
+
+<script>
+    const stickyHeader = document.getElementById("stickyHeader");
+    const mainTitle = document.getElementById("mainTitle");
+
+    window.addEventListener("scroll", () => {
+        const rect = mainTitle.getBoundingClientRect();
+
+        if (rect.bottom < -100) {
+            stickyHeader.classList.add("show");
+        } else {
+            stickyHeader.classList.remove("show");
+        }
+    });
+</script>
+
+<script>
+function buildFramePaths(base, count, ext) {
+    const paths = [];
+    for (let i = 0; i < count; i++) {
+        paths.push(`${base}${i}.${ext}`);
+    }
+    return paths;
+}
+
+function preloadImages(paths) {
+    return Promise.all(paths.map((path) => {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(path);
+            img.src = path;
+        });
+    }));
+}
+
+async function initFrameSlider(sliderEl) {
+    const base = sliderEl.dataset.base;
+    const count = Number(sliderEl.dataset.count);
+    const ext = sliderEl.dataset.ext || "jpg";
+
+    const imgEl = sliderEl.querySelector(".frame-slider-image");
+    const inputEl = sliderEl.querySelector(".frame-slider-input");
+
+    const paths = buildFramePaths(base, count, ext);
+
+    const images = await preloadImages(paths);
+
+    inputEl.min = 0;
+    inputEl.max = count - 1;
+    inputEl.value = 0;
+    imgEl.src = images[0].src;
+
+    function updateFrame(index) {
+        imgEl.classList.add("fade");
+
+        requestAnimationFrame(() => {
+            imgEl.src = images[index].src;
+            imgEl.classList.remove("fade");
+        });
+
+        // update progress bar
+        const progress = (index / (count - 1)) * 100;
+        inputEl.style.setProperty("--progress", `${progress}%`);
+    }
+
+    inputEl.addEventListener("input", () => {
+        updateFrame(Number(inputEl.value));
+    });
+
+    // init progress
+    updateFrame(0);
+}
+
+document.querySelectorAll(".frame-slider").forEach(initFrameSlider);
+</script>
+
+
+
+<!--colors-->
+
+
+<script>
+(() => {
+    const buttons = document.querySelectorAll('.color-btn');
+    const image = document.getElementById('hairColorImage');
+
+    // preload all images
+    const colors = ['blond','black','brown','red','blue','orange','green','pink'];
+    const cache = {};
+
+    colors.forEach(color => {
+        const img = new Image();
+        img.src = `images/colors/${color}.png`;
+        cache[color] = img;
+    });
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const color = button.dataset.color;
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            image.classList.add('fade');
+
+            requestAnimationFrame(() => {
+                image.src = cache[color].src;
+                image.onload = () => image.classList.remove('fade');
+            });
+        });
+    });
+})();
+</script>
+
+
+</html>
