@@ -1,3 +1,0 @@
-# COSY
-
-Code coming soon!
